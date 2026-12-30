@@ -35,11 +35,11 @@ void polarizzatore(char *s, char *output, char *c)
             c[i] = '+';
             if (s[i] == '0')
             {
-                output[i] = '|';
+                output[i] = '-';
             }
             else
             {
-                output[i] = '-';
+                output[i] = '|';
             }
         }
         else
@@ -89,17 +89,16 @@ void misura(char *s, char *output, char *output_base, char *bit)
         }
         if (base == '+')
         {
-            output_base[i] = '+'; // base rettilinea |=0 -=1
+            output_base[i] = '+'; // base rettilinea -=0 |=1
             if (s[i] == '|' || s[i] == '-')
             {
                 output[i] = s[i];
-                
             }
             else
             {
                 output[i] = (rand() % 2 == 0) ? '|' : '-'; // base diversa: esito casuale
             }
-            bit[i] = (output[i]== '|') ? '0' : '1'; // assegna il bit corretto
+            bit[i] = (output[i]== '|') ? '1' : '0'; // assegna il bit corretto
         }
         else
         {
